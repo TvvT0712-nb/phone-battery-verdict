@@ -34,6 +34,11 @@ def write_entry(path):
         fh.write(LINE + "\n")
 
 
+def verdict():
+    """Return the checked complaint the dying battery wants on record."""
+    return validate_line(LINE)
+
+
 def main():
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     write_entry(os.path.join(output_dir, "entry.txt"))
